@@ -1,0 +1,270 @@
+/* ========== 1. الإعدادات العامة وحقول الإدخال ========== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: #0d0d0d;
+  color: #e0e0e0;
+  direction: rtl;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ضبط ألوان الإنبوت ليكون النص واضحاً */
+.form-container input {
+  color: #211c1c !important;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.form-container input::placeholder {
+  color: #a0a0a0;
+}
+
+.form-container input:focus {
+  border-color: #bb86fc;
+  outline: none;
+}
+
+/* ========== 2. الهيكل العام والتقسيم ========== */
+.app-layout { display: flex; height: 100vh; width: 100vw; }
+
+.dashboard-wrapper {
+  display: flex;
+  gap: 30px;
+  padding: 20px;
+}
+
+.main-content-area { flex: 3; display: flex; flex-direction: column; gap: 30px; }
+.sidebar-content-area { flex: 1; min-width: 300px; }
+
+/* ========== 3. السايد بار (Sidebar) ========== */
+.sidebar {
+  width: 260px;
+  background-color: #161616;
+  border-left: 1px solid #222;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.4s ease;
+}
+
+.side-closed .sidebar { width: 80px; }
+.side-closed .sidebar span { display: none; }
+
+.nav-menu button {
+  padding: 16px 25px;
+  background: none;
+  border: none;
+  color: #a0a0a0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.nav-menu button:hover, .nav-menu button.active { color: #bb86fc; }
+.nav-menu button.active { border-right: 4px solid #bb86fc; }
+
+/* ========== 4. الكروت (Cards) والمعرض ========== */
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.meme-card, .pending-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 14px;
+  padding-bottom: 10px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.meme-card:hover, .pending-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.meme-card img, .pending-card img {
+  max-width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* ========== 5. الأزرار وتأثيرات الهوفر ========== */
+.table-actions, .action-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* زر التعديل / القبول */
+.edit-btn, .approve-btn {
+  background: rgba(3, 218, 198, 0.15);
+  color: #03dac6;
+  border: 1px solid #03dac6;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.25s;
+  font-weight: bold;
+}
+
+.edit-btn:hover, .approve-btn:hover {
+  background: #03dac6;
+  color: #000;
+  transform: translateY(-1px);
+}
+
+/* زر الحذف / الرفض */
+.delete-btn, .reject-btn {
+  background: rgba(207, 102, 121, 0.15);
+  color: #cf6679;
+  border: 1px solid #cf6679;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.delete-btn:hover, .reject-btn:hover {
+  background: #cf6679;
+  color: #fff;
+}
+
+/* ========== 6. الإحصائيات والجداول ========== */
+.stat-card {
+  flex: 0 0 120px;
+  height: 90px;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table td, .data-table th { padding: 12px; border-bottom: 1px solid #333; text-align: center; }
+
+/* ========== تعديل بطاقات الإحصائيات (Stats Cards) ========== */
+.stats-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap; /* للسماح بالتكيف مع الشاشات الصغيرة */
+}
+
+.stat-card {
+  flex: 1; /* جعلها تتوزع بالتساوي */
+  min-width: 140px;
+  max-width: 180px;
+  height: 100px;
+  background: linear-gradient(145deg, #1e1e1e, #161616);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* تأثير عند تمرير الماوس */
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #bb86fc;
+  box-shadow: 0 8px 20px rgba(187, 134, 252, 0.15);
+}
+
+/* إضافة لمسة ضوء خلف البطاقة */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(187, 134, 252, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.stat-card h4 {
+  margin: 0;
+  color: #a0a0a0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 1;
+}
+
+.stat-card p {
+  margin: 5px 0 0 0;
+  font-size: 26px; /* رقم أكبر وأوضح */
+  font-weight: 800;
+  color: #bb86fc; /* اللون الأساسي */
+  text-shadow: 0 0 10px rgba(187, 134, 252, 0.3);
+  z-index: 1;
+}
+
+/* تنسيق حاوية البحث */
+.filter-bar {
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.search-wrapper {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.search-input {
+  background: #1a1a1a !important;
+  border: 1px solid #333 !important;
+  color: #fff !important;
+  padding: 12px 45px 12px 15px !important; /* مساحة للأيقونة على اليمين */
+  border-radius: 10px !important;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #bb86fc !important;
+  box-shadow: 0 0 8px rgba(187, 134, 252, 0.2);
+  background: #222 !important;
+}
+
+.search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  pointer-events: none;
+}
+
+
+/* تعديل للموبايل */
+@media (max-width: 480px) {
+  .stat-card {
+    flex: 1 1 45%; /* تظهر بطاقتين في كل سطر */
+    max-width: none;
+  }
+}
+
+
+/* ========== 7. الموبايل ========== */
+@media (max-width: 768px) {
+  .dashboard-wrapper { flex-direction: column; }
+  .meme-grid { grid-template-columns: 1fr; }
+}

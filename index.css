@@ -1,0 +1,83 @@
+/* ========== إعدادات عامة ========== */
+* { box-sizing: border-box; }
+body { margin:0; background:#0d0d0d; color:#e0e0e0; direction:rtl; font-family:'Segoe UI',sans-serif; }
+
+/* ========== الهيكل العام ========== */
+.app-layout { display:flex; height:100vh; width:100vw; }
+
+/* Sidebar */
+.sidebar { width:260px; background:#161616; border-left:1px solid #222; display:flex; flex-direction:column; transition:width 0.4s; flex-shrink:0; overflow:hidden; }
+.side-closed .sidebar { width:80px; }
+.sidebar-toggle-area { padding:20px; display:flex; justify-content:center; }
+.toggle-btn { background:rgba(255,255,255,0.05); border:1px solid #333; color:#fff; padding:8px; border-radius:8px; cursor:pointer; }
+.toggle-btn:hover { background:#bb86fc; color:#000; }
+
+/* قائمة */
+.nav-menu { display:flex; flex-direction:column; height:100%; }
+.nav-menu button { padding:16px 25px; background:none; border:none; color:#a0a0a0; display:flex; align-items:center; gap:15px; cursor:pointer; transition:0.3s; }
+.nav-menu button:hover { background: rgba(187,134,252,0.08); color:#bb86fc; }
+.nav-menu button.active { color:#bb86fc; border-right:4px solid #bb86fc; }
+.logout-btn { margin-top:auto; color:#cf6679 !important; border-top:1px solid #222; }
+
+/* المحتوى */
+.main-viewport { flex:1; padding:30px; overflow-y:auto; }
+
+/* تقسيم الصفحة */
+.split-view { display:flex; gap:30px; }
+.approved-area { flex:2; min-width:0; }
+.pending-area { flex:1; min-width:0; }
+.vertical-divider { width:1px; background:#222; }
+
+/* العناوين */
+.section-title { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+
+/* Grid المعرض */
+.meme-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:30px; }
+
+/* كرت الميم */
+.meme-card { background:#1a1a1a; border:1px solid #333; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; text-align:center; transition: transform 0.3s, box-shadow 0.3s; }
+.meme-card:hover { transform:translateY(-6px); box-shadow:0 10px 25px rgba(0,0,0,0.6); }
+.meme-card img { width:100%; height:auto; object-fit:cover; background:#000; }
+.card-footer { width:100%; padding:14px; }
+.card-footer .action-group { display:flex; gap:10px; flex-wrap:wrap;  margin-top: 15px;}
+
+/* أزرار */
+.delete-btn { flex:1; background:transparent; color:#cf6679; border:1px solid #cf6679; padding:8px 0; border-radius:8px; cursor:pointer; transition:0.25s; }
+.delete-btn:hover { background:#cf6679; color:#fff; }
+
+.approve-btn, .reject-btn, .preview-btn, .download-btn {
+  flex:1; padding:10px 0; border-radius:8px; border:none; font-weight:bold; cursor:pointer; transition:0.25s; text-align:center; text-decoration:none;
+}
+
+.approve-btn { background:rgba(3,218,198,0.15); color:#03dac6; border:1px solid #03dac6; }
+.approve-btn:hover { background:#03dac6; color:#000; }
+
+.reject-btn { background:rgba(207,102,121,0.15); color:#cf6679; border:1px solid #cf6679; }
+.reject-btn:hover { background:#cf6679; color:#fff; }
+
+.preview-btn { background:rgba(187,134,252,0.15); color:#bb86fc; border:1px solid #bb86fc; }
+.preview-btn:hover { background:#bb86fc; color:#000; }
+
+.download-btn { background:rgba(255,193,7,0.15); color:#ffc107; border:1px solid #ffc107; }
+.download-btn:hover { background:#ffc107; color:#000; font-weight:bold; }
+
+/* الطلبات */
+.pending-card { background:#1a1a1a; border:1px solid #333; border-radius:12px; padding:15px; margin-bottom:20px; display:flex; flex-direction:column; gap:12px; }
+.pending-card img { width:100%; height:auto; object-fit:cover; background:#000; border-radius:8px; }
+
+/* الفورم */
+.form-container { max-width:400px; margin:auto; }
+.form-container input { width:100%; padding:12px; margin-bottom:15px; background:#d6d3d3; border:1px solid #333; color:white; border-radius:8px; }
+.submit-btn { width:100%; padding:12px; background:#bb86fc; border:none; border-radius:8px; cursor:pointer; }
+
+/* المودال المعاينة */
+.modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center; z-index:9999; }
+.modal-content { background:#1a1a1a; border-radius:12px; padding:20px; max-width:600px; width:90%; text-align:center; position:relative; }
+.modal-close { position:absolute; top:10px; right:15px; font-size:24px; font-weight:bold; color:#fff; cursor:pointer; }
+
+/* موبايل */
+@media (max-width:768px) {
+  .split-view { flex-direction:column; }
+  .meme-grid { grid-template-columns:1fr; }
+  .vertical-divider { display:none; }
+}
